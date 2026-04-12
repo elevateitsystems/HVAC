@@ -18,14 +18,17 @@ export default function Footer() {
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 border-b border-white/10 pb-12 mb-12">
         {/* Brand - Centered Stacked Logo in footer specifically */}
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
-          <Link href="/" className="flex flex-col items-center lg:items-start gap-4 group">
-            <div className="relative w-20 h-20 bg-white rounded-lg shadow-lg p-2">
-              <Image 
-                src="/logo.png" 
-                alt="Quality Control HVAC" 
-                fill 
+          <Link
+            href="/"
+            className="flex flex-col items-center lg:items-start gap-4 group"
+          >
+            <div className="relative w-20 h-20 bg-white rounded-lg shadow-lg">
+              <Image
+                src="/logo.png"
+                alt="Quality Control HVAC"
+                fill
                 sizes="80px"
-                className="object-contain p-1"
+                className="object-contain p-1 rounded-lg"
               />
             </div>
             <div className="flex flex-col items-center lg:items-start">
@@ -38,7 +41,8 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-slate-400 leading-relaxed max-w-xs text-sm italic">
-            "Comfort you can count on." Reliable heating, cooling, and air quality solutions designed specifically for your space.
+            &quot;Comfort you can count on.&quot; Reliable heating, cooling, and
+            air quality solutions designed specifically for your space.
           </p>
           <div className="flex gap-4">
             <Link
@@ -62,10 +66,38 @@ export default function Footer() {
             Navigation
           </h4>
           <ul className="flex flex-col gap-4 text-sm font-medium">
-            <li><Link href="/" className="text-slate-400 hover:text-white transition-colors">Home Page</Link></li>
-            <li><Link href="/about" className="text-slate-400 hover:text-white transition-colors">Our Mission</Link></li>
-            <li><Link href="/services" className="text-slate-400 hover:text-white transition-colors">HVAC Solutions</Link></li>
-            <li><Link href="/contact" className="text-slate-400 hover:text-white transition-colors">Contact us</Link></li>
+            <li>
+              <Link
+                href="/"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Home Page
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/about"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Our Mission
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/services"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                HVAC Solutions
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Contact us
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -75,10 +107,38 @@ export default function Footer() {
             Our Expertise
           </h4>
           <ul className="flex flex-col gap-4 text-sm font-medium">
-            <li><Link href="/services#ac" className="text-slate-400 hover:text-white transition-colors">Air Conditioning</Link></li>
-            <li><Link href="/services#heating" className="text-slate-400 hover:text-white transition-colors">Heating Systems</Link></li>
-            <li><Link href="/services#iaq" className="text-slate-400 hover:text-white transition-colors">Air Quality</Link></li>
-            <li><Link href="/services#maintenance" className="text-slate-400 hover:text-white transition-colors">Maintenance</Link></li>
+            <li>
+              <Link
+                href="/services#ac"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Air Conditioning
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/services#heating"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Heating Systems
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/services#iaq"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Air Quality
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/services#maintenance"
+                className="text-slate-400 hover:text-white transition-colors"
+              >
+                Maintenance
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -93,8 +153,12 @@ export default function Footer() {
                 <Phone size={18} />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] text-slate-500 uppercase font-black tracking-widest">Main Phone</span>
-                <span className="text-lg font-black tracking-tight text-white">***</span>
+                <span className="text-[10px] text-slate-500 uppercase font-black tracking-widest">
+                  Main Phone
+                </span>
+                <span className="text-lg font-black tracking-tight text-white">
+                  ***
+                </span>
               </div>
             </a>
             <a href="mailto:***" className="flex items-start gap-4 group">
@@ -102,8 +166,12 @@ export default function Footer() {
                 <Mail size={18} />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] text-slate-500 uppercase font-black tracking-widest">Support Email</span>
-                <span className="text-base font-black tracking-tight text-white truncate max-w-[150px]">***</span>
+                <span className="text-[10px] text-slate-500 uppercase font-black tracking-widest">
+                  Support Email
+                </span>
+                <span className="text-base font-black tracking-tight text-white truncate max-w-[150px]">
+                  ***
+                </span>
               </div>
             </a>
           </div>
@@ -111,7 +179,10 @@ export default function Footer() {
       </div>
 
       <div className="container mx-auto px-4 text-center text-slate-600 text-[11px] uppercase font-bold tracking-[0.2em]">
-        <p>© {new Date().getFullYear()} Quality Control HVAC LLC. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} Quality Control HVAC LLC. All rights
+          reserved.
+        </p>
         <p className="mt-2 text-slate-700">Expert Comfort Solutions</p>
       </div>
     </footer>

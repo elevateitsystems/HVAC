@@ -68,10 +68,10 @@ export default function Header() {
             </Link>
           ))}
           {/* Main Global Contact Button */}
-          <Link href="/contact" className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-5 py-2 rounded-lg font-bold shadow-md shadow-accent/10 transition-all hover:-translate-y-0.5 active:scale-95 text-xs">
+          <a href="tel:***" className="flex items-center gap-2 bg-accent hover:bg-accent-hover text-white px-5 py-2 rounded-lg font-bold shadow-md shadow-accent/10 transition-all hover:-translate-y-0.5 active:scale-95 text-xs">
             <Phone size={14} fill="currentColor" />
             <span>Phone: ***</span>
-          </Link>
+          </a>
         </nav>
 
         {/* Mobile Menu Button */}

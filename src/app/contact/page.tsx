@@ -2,9 +2,45 @@
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Send, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function ContactPage() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const router = useRouter();
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      service: formData.get("service"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) throw new Error("Failed to send message");
+
+      router.push("/thank-you");
+    } catch (err: any) {
+      setError("Something went wrong. Please try calling us directly.");
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="min-h-screen bg-white">
       <Header />
@@ -71,17 +107,25 @@ export default function ContactPage() {
             <h3 className="text-2xl lg:text-3xl font-black text-primary mb-2 font-heading tracking-tight">Inquiry Portal</h3>
             <p className="text-slate-500 mb-10 font-medium">Fast support for your heating & cooling needs.</p>
             
-            <form action="/thank-you" className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {error && <div className="p-4 bg-red-50 text-red-600 rounded-lg text-sm font-bold border border-red-100">{error}</div>}
+              
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Full Name</label>
+                <input required name="name" type="text" placeholder="John Doe" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none" />
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Full Name</label>
-                  <input required name="name" type="text" placeholder="John Doe" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none" />
+                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Email Address</label>
+                  <input required name="email" type="email" placeholder="john@example.com" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Phone Number</label>
                   <input required name="phone" type="tel" placeholder="(555) 000-0000" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none" />
                 </div>
               </div>
+
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Service Required</label>
                 <select name="service" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none">
@@ -96,8 +140,8 @@ export default function ContactPage() {
                 <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Details</label>
                 <textarea name="message" rows={4} placeholder="How can we help today?" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm resize-none outline-none"></textarea>
               </div>
-              <button type="submit" className="w-full btn-accent !py-5 !text-base !font-black rounded-lg shadow-md flex items-center justify-center gap-3 active:scale-95 group transition-all">
-                Submit Inquiry <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              <button disabled={loading} type="submit" className="w-full btn-accent !py-5 !text-base !font-black rounded-lg shadow-md flex items-center justify-center gap-3 active:scale-95 group transition-all disabled:opacity-50 disabled:active:scale-100">
+                {loading ? <><Loader2 className="animate-spin" size={18} /> Sending Details...</> : <>Submit Inquiry <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /></>}
               </button>
             </form>
           </div>
