@@ -1,0 +1,110 @@
+"use client";
+
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Phone, Mail, MapPin, Send } from "lucide-react";
+
+export default function ContactPage() {
+  return (
+    <main className="min-h-screen bg-white">
+      <Header />
+      
+      {/* Title Header */}
+      <section className="pt-36 lg:pt-48 pb-20 bg-slate-900 text-white border-b border-white/5">
+        <div className="container mx-auto px-4 text-center lg:text-left">
+          <h1 className="text-4xl lg:text-6xl font-black mb-6 tracking-tight font-heading">Connect With us</h1>
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+            Have an HVAC emergency? Or just need a seasonal tune-up? Our team of experts is standing by to help you 24/7 with expert solutions.
+          </p>
+        </div>
+      </section>
+
+      {/* Main Contact Section */}
+      <section className="py-24">
+        <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+          
+          {/* Info cards */}
+          <div className="space-y-10 text-center lg:text-left">
+            <div>
+              <h2 className="text-3xl lg:text-4xl font-black text-primary mb-10 font-heading tracking-tight">How To Reach Us</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="p-8 bg-slate-50 rounded-xl border border-slate-100 hover:shadow-md transition-all shadow-sm">
+                  <div className="p-3 bg-accent text-white w-fit rounded-lg mb-6 shadow-sm mx-auto lg:mx-0">
+                    <Phone size={20} />
+                  </div>
+                  <h4 className="text-lg font-bold text-slate-900 mb-1">Direct Phone</h4>
+                  <p className="text-[10px] text-slate-400 mb-4 font-bold uppercase tracking-[0.2em] leading-none">24/7 Assistance</p>
+                  <a href="tel:***" className="text-2xl font-black text-primary hover:text-accent font-heading leading-none">Phone: ***</a>
+                </div>
+
+                <div className="p-8 bg-slate-50 rounded-xl border border-slate-100 hover:shadow-md transition-all shadow-sm">
+                  <div className="p-3 bg-primary text-white w-fit rounded-lg mb-6 shadow-sm mx-auto lg:mx-0">
+                    <Mail size={20} />
+                  </div>
+                  <h4 className="text-lg font-bold text-slate-900 mb-1">Our Email</h4>
+                  <p className="text-[10px] text-slate-400 mb-4 font-bold uppercase tracking-[0.2em] leading-none">Response within 24h</p>
+                  <a href="mailto:***" className="text-base font-black text-primary hover:text-accent truncate block font-heading leading-none">Email: ***</a>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-8 bg-primary text-white rounded-xl shadow-lg relative overflow-hidden">
+              <h3 className="text-xl font-black mb-4 border-b border-white/10 pb-4 tracking-tight">Quality Control Standards</h3>
+              <p className="text-sm border-l-2 border-accent pl-4 text-blue-100 leading-relaxed font-medium">
+                We take pride in every repair and installation. Our mission is to make your space comfortable, efficient, and safe through reliable HVAC service.
+              </p>
+            </div>
+
+            <div className="flex items-start gap-5 text-left border-t border-slate-100 pt-8">
+              <div className="p-3 bg-slate-100 rounded-lg text-primary flex-shrink-0 border border-slate-200">
+                <MapPin size={24} />
+              </div>
+              <div>
+                <h4 className="text-lg font-bold text-slate-900 mb-1 leading-none">Our Service Area</h4>
+                <p className="text-base text-slate-500 font-medium">Quality Control HVAC LLC, Serving our local community.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="bg-white p-10 lg:p-14 rounded-xl shadow-xl border border-slate-100">
+            <h3 className="text-2xl lg:text-3xl font-black text-primary mb-2 font-heading tracking-tight">Inquiry Portal</h3>
+            <p className="text-slate-500 mb-10 font-medium">Fast support for your heating & cooling needs.</p>
+            
+            <form action="/thank-you" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Full Name</label>
+                  <input required name="name" type="text" placeholder="John Doe" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Phone Number</label>
+                  <input required name="phone" type="tel" placeholder="(555) 000-0000" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Service Required</label>
+                <select name="service" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm outline-none">
+                  <option>Air Conditioning Support</option>
+                  <option>Heating System Repair</option>
+                  <option>Indoor Air Quality</option>
+                  <option>Maintenance Plan</option>
+                  <option>General Enquiry</option>
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest ml-1">Details</label>
+                <textarea name="message" rows={4} placeholder="How can we help today?" className="w-full px-6 py-4 rounded-lg bg-slate-50 border border-slate-100 focus:ring-2 focus:ring-primary/10 transition-all font-bold text-slate-900 text-sm resize-none outline-none"></textarea>
+              </div>
+              <button type="submit" className="w-full btn-accent !py-5 !text-base !font-black rounded-lg shadow-md flex items-center justify-center gap-3 active:scale-95 group transition-all">
+                Submit Inquiry <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
