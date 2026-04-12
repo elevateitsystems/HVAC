@@ -24,6 +24,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Quality Control HVAC",
   },
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
